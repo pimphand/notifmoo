@@ -3,6 +3,7 @@
     "description": "Laravel package untuk handle push notification & realtime event via Rust push server",
     "type": "library",
     "license": "MIT",
+    "version": "1.0.0",
     "authors": [
         {
             "name": "Pimphand",
