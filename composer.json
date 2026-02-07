@@ -1,0 +1,33 @@
+{
+    "name": "pimphand/notifmoo",
+    "description": "Laravel package untuk handle push notification & realtime event via Rust push server",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Pimphand",
+            "email": "faisaldwiki69@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/http": "^10.0|^11.0|^12.0",
+        "illuminate/routing": "^10.0|^11.0|^12.0",
+        "illuminate/config": "^10.0|^11.0|^12.0",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Pimphand\\Notifmoo\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Pimphand\\Notifmoo\\NotifmooServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}
