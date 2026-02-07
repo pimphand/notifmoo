@@ -35,10 +35,12 @@ class NotifMooService
 
     /**
      * Trigger event ke channel (gaya Pusher).
+     * Agar notifikasi muncul di sistem, sertakan 'title' dan 'body' di $data,
+     * atau gunakan triggerNotification().
      *
-     * @param  string|array  $channel  Nama channel atau array channel
+     * @param  string|array  $channel  Nama channel atau array channel. Kosong [] = broadcast ke semua.
      * @param  string  $event  Nama event
-     * @param  array  $data  Data payload
+     * @param  array  $data  Data payload (sertakan title & body untuk notifikasi terlihat)
      * @return array{ok: bool, message?: string, sent?: int, failed?: int}
      */
     public function trigger(string|array $channel, string $event, array $data = []): array
@@ -51,6 +53,37 @@ class NotifMooService
             'event' => $event,
             'data' => $data,
         ], 'trigger');
+    }
+
+    /**
+     * Trigger event + tampilkan notifikasi sistem (title, body, icon).
+     * Payload data akan berisi title, body, icon sehingga Service Worker menampilkan notifikasi.
+     *
+     * @param  string|array  $channel  Channel atau array channel. [] = broadcast ke semua subscriber.
+     * @param  string  $event  Nama event
+     * @param  string  $title  Judul notifikasi
+     * @param  string  $body  Isi notifikasi
+     * @param  string|null  $icon  URL ikon (opsional)
+     * @param  array  $extra  Data tambahan untuk event (digabung ke payload)
+     * @return array{ok: bool, message?: string, sent?: int, failed?: int}
+     */
+    public function triggerNotification(
+        string|array $channel,
+        string $event,
+        string $title,
+        string $body,
+        ?string $icon = null,
+        array $extra = []
+    ): array {
+        $data = array_merge($extra, [
+            'title' => $title,
+            'body' => $body,
+        ]);
+        if ($icon !== null && $icon !== '') {
+            $data['icon'] = $icon;
+        }
+
+        return $this->trigger($channel, $event, $data);
     }
 
     /**
